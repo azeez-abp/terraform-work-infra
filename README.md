@@ -108,24 +108,41 @@ ssh -i ~/.ssh/your-key.pem ec2-user@<private-ip>
 
 ```
 env-proj/
-├── application/                 # Reusable modules
-│   ├── ec2/                    # EC2 instance module
-│   │   ├── main.tf
-│   │   ├── variables.tf
-│   │   ├── outputs.tf
-│   │   └── user-data.sh
-│   ├── iam/                    # IAM roles and policies
-│   ├── network/                # VPC and networking
-│   ├── security/               # Security groups, KMS, CloudTrail
-│   └── monitoring/             # CloudWatch, SNS, alerting
-├── env/                        # Environment configurations
-│   ├── dev1/                   # Development environment
-│   ├── dev2.qa1/              # Staging environment
-│   └── prod/                   # Production environment
-├── backend.tf                  # Backend configuration
-├── versions.tf                 # Version constraints
-├── terraform.tfvars.example   # Example variables
-└── .gitignore                 # Git ignore patterns
+├───01-application
+│   ├───ec2
+│   ├───iam
+│   ├───monitoring
+│   ├───network
+│   └───security
+├───02-mod-base
+│   ├───dev1
+│   │   └───.terraform
+│   │       ├───modules
+│   │       └───providers
+│   │           └───registry.terraform.io
+│   │               └───hashicorp
+│   │                   ├───archive
+│   │                   │   └───2.7.1
+│   │                   │       └───windows_386
+│   │                   ├───aws
+│   │                   │   └───5.100.0
+│   │                   │       └───windows_386
+│   │                   └───random
+│   │                       └───3.7.2
+│   │                           └───windows_386
+│   ├───dev2.qa1
+│   └───prod
+└───datalow
+    └───.terraform
+        └───providers
+            └───registry.terraform.io
+                └───hashicorp
+                    ├───archive
+                    │   └───2.7.1
+                    │       └───windows_386
+                    └───aws
+                        └───5.100.0
+                            └───windows_386
 ```
 
 ## 🌍 Environment Configuration

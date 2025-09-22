@@ -29,6 +29,12 @@ variable "notification_email" {
   default     = ""
 }
 
+variable "enable_backup" {
+  description = "Enable automated backup for dev environment"
+  type        = bool
+  default     = false  # Disabled for dev to save costs
+}
+
 variable "instance_count_string" {
   description = "Number of instances as a string for dev environment"
   type        = string

@@ -67,4 +67,7 @@ module "base_infrastructure" {
 
   # Monitoring configuration
   notification_email = var.notification_email
+  
+  # Backup configuration
+  enable_backup = var.enable_backup
 }

@@ -86,3 +86,9 @@ variable "instance_count_string" {
   type        = string
   default     = "1"
 }
+
+variable "enable_backup" {
+  description = "Enable automated backup for instances"
+  type        = bool
+  default     = true
+}

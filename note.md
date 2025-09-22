@@ -1,6 +1,11 @@
 attrib -r -s application
 variable flow
 git submodule update --init --recursive
+{
+    git rm --cached 03-env
+rm -rf .git/modules/03-env
+
+}
 
 Environment (dev1: tvar-->variable --->module)
  → Base Module (mod-base: variable ---> module) 
